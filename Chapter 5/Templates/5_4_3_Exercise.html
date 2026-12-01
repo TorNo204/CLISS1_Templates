@@ -17,18 +17,42 @@
 <body>
     <script>
         "use strict";
-        //adds an event listener to the button callingg the function check
+        // Adds an event listener to the button calling the function check
         document.getElementById("checkBtn").addEventListener("click", check);
 
-        //store item names in variables
+        // Store item names in variables
+        let item1 = "SSD 1TB";
+        let item2 = "HDD 2TB";
+        let item3 = "Xbox One X 1TB";
+        let item4 = "iPhone 12 64GB";
+        let item5 = "HDMI cable";
 
-        //store item prices in variables
-
+        // Store item prices in variables
+        let price1 = "140€";
+        let price2 = "54€";
+        let price3 = "475€";
+        let price4 = "868€";
+        let price5 = "6.93€";
 
         function check() {
-            //get the value out of the input field
-            let scannedItem=document.getElementById("inputItem").value;  
-            //check if the item exists and output the price of the item
+            // Get the value out of the input field and trim extra spaces
+            let scannedItem = document.getElementById("inputItem").value.trim().toLowerCase();
+            let output = document.getElementById("outputText");
+
+            // Check if the item exists and output the price of the item
+            if (scannedItem === item1.toLowerCase()) {
+                output.textContent = "Price: " + price1;
+            } else if (scannedItem === item2.toLowerCase()) {
+                output.textContent = "Price: " + price2;
+            } else if (scannedItem === item3.toLowerCase()) {
+                output.textContent = "Price: " + price3;
+            } else if (scannedItem === item4.toLowerCase()) {
+                output.textContent = "Price: " + price4;
+            } else if (scannedItem === item5.toLowerCase()) {
+                output.textContent = "Price: " + price5;
+            } else {
+                output.textContent = "Error: Item not found in the sales mix.";
+            }
         }
 
     </script>

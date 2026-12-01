@@ -13,9 +13,32 @@
         </p>
         <script>
         "use strict";
-        //get the file size and download speed
         
-        //Note 1byte=8bit 
+        // Get the file size and download speed via input windows (prompt)
+        let fileSizeMB = parseFloat(prompt("Enter the size of the file in MB:"));
+        let speedMbit = parseFloat(prompt("Enter the current download speed in Mbit/s:"));
+        
+        // Grab the paragraph element
+        let outputParagraph = document.getElementById("paragraph");
+        
+        // Validate that the inputs are valid positive numbers
+        if (isNaN(fileSizeMB) || isNaN(speedMbit) || fileSizeMB < 0 || speedMbit <= 0) {
+            outputParagraph.textContent = "Please reload the page and enter valid positive numbers.";
+        } else {
+            // Note: 1 byte = 8 bits, so 1 MB = 8 Mbit
+            let fileSizeMbit = fileSizeMB * 8;
+            let downloadTimeSeconds = fileSizeMbit / speedMbit;
+            
+            // Display the remaining download time (rounded to 2 decimal places)
+            outputParagraph.textContent = "Remaining download time: " + downloadTimeSeconds.toFixed(2) + " seconds.";
+            
+            // Green if less than 1 minute (60 seconds), otherwise blue
+            if (downloadTimeSeconds < 60) {
+                outputParagraph.style.color = "green";
+            } else {
+                outputParagraph.style.color = "blue";
+            }
+        } 
         
         </script>
     </body>

@@ -9,7 +9,23 @@
         <h2 id= "statusText";></h2>
         <img id= "imageStatus" width = "500" height="500">
         <script>
-        //write here your code instructions
+         "use strict";
+
+        let battery = parseFloat(prompt("Enter your current phone battery percentage (0-100):"));
+        let mode = prompt('Enter charging mode (type "charging" if charging):').trim().toLowerCase();
+
+        let statusTextEl = document.getElementById("statusText");
+        let imageStatusEl = document.getElementById("imageStatus");
+
+        if (isNaN(battery) || battery < 0 || battery > 100) {
+            statusTextEl.textContent = "Please enter a valid battery percentage between 0 and 100.";
+        } else if (mode === "charging" && battery > 20) {
+            statusTextEl.textContent = "ok";
+            imageStatusEl.src = "Charging_Battery.png"; 
+        } else {
+            statusTextEl.textContent = "low";
+            imageStatusEl.src = "Low_Battery_Charging.png";          
+        }
         </script>
     </body>
 </html>
