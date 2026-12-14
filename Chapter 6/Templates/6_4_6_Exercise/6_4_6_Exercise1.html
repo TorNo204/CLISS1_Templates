@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang=en>
+	<head>
+		<title>Exercise 6.4.6 Monkey</title>
+		<meta charset=UTF-8>
+	<body>
+		<button id="buttonLeft"><</button>
+		<button id="buttonRight">></button>
+		<button id="buttonUp">^</button>
+		<button id="buttonDown">v</button>
+		<img src=gorilla236x256.png id="gorillaImage">
+		<script>
+		'use strict';
+
+        let gorilla;
+
+        function init() {
+            gorilla = document.getElementById('gorillaImage');
+
+            gorilla.style.position = "relative";
+            gorilla.style.top = "0px";
+            gorilla.style.left = "0px";
+
+            document.addEventListener("keydown", moveGorilla);
+        }
+
+        function moveGorilla(event) {
+            if (event.key === "ArrowRight") {
+                moveRight();
+            }
+            if (event.key === "ArrowLeft") {
+                moveLeft();
+            }
+            if (event.key === "ArrowUp") {
+                moveUp();
+            }
+            if (event.key === "ArrowDown") {
+                moveDown();
+            }
+        }
+
+        function moveRight() {
+            gorilla.style.left = parseInt(gorilla.style.left) + 10 + "px";
+        }
+
+        function moveLeft() {
+            gorilla.style.left = parseInt(gorilla.style.left) - 10 + "px";
+        }
+
+        function moveUp() {
+            gorilla.style.top = parseInt(gorilla.style.top) - 10 + "px";
+        }
+
+        function moveDown() {
+            gorilla.style.top = parseInt(gorilla.style.top) + 10 + "px";
+        }
+
+        addEventListener("load", init);
+		</script>
+	</head>
+	</body>
+</html>

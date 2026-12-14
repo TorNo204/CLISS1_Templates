@@ -40,7 +40,27 @@
 
     <script>
     //start coding here
-    
+    let number;
+    let firstClick = true;
+
+document.getElementById("dblBtn").addEventListener("click", function() {
+
+    if (firstClick) {
+        number = Number(document.getElementById("numInput").value);
+        firstClick = false;
+    } else {
+        number = number * 2;
+    }
+
+    document.getElementById("result").textContent = "Result: " + number;
+});
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+    number = undefined;
+    firstClick = true;
+    document.getElementById("numInput").value = "";
+    document.getElementById("result").textContent = "Result: ";
+});
     </script>
 
 </body>
